@@ -1,12 +1,30 @@
 'use client';
 
+import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Button, Card } from "@/components/ui/primitives";
 import Link from "next/link";
+import { doc, onSnapshot } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 import { Camera, MapPin, MessageCircle, Users, Crown, Zap, Lightbulb, Anchor, Sparkles, ArrowRight, Cloud, ArrowUpRight, Wind, Droplets, Download } from "lucide-react";
 
 export default function Dashboard() {
     const { profile, loading } = useAuth();
+    const [showAnimalDeliAd, setShowAnimalDeliAd] = useState(false);
+
+    useEffect(() => {
+        if (!db) return;
+        const unsub = onSnapshot(
+            doc(db, "config", "app"),
+            (snap) => {
+                if (snap.exists()) {
+                    setShowAnimalDeliAd(snap.data()?.showAnimalDeliAd === true);
+                }
+            },
+            () => {}
+        );
+        return () => unsub();
+    }, []);
 
     if (loading) return null;
 
@@ -182,14 +200,16 @@ export default function Dashboard() {
                     cta="Besök www.fiskedags.se ➔"
                     href="https://www.fiskedags.se/"
                 />
-                <SponsorCard
-                    title="Animal Deli"
-                    desc="Naturligt hundgodis för din bästa fiskekompis. Perfekt i båten! Kod BERTLID1 ger 50%."
-                    image="/ads/animal-deli.png"
-                    cta="Besök www.animaldeli.com ➔"
-                    href="https://animaldeli.com/"
-                    invertLogo
-                />
+                {showAnimalDeliAd && (
+                    <SponsorCard
+                        title="Animal Deli"
+                        desc="Naturligt hundgodis för din bästa fiskekompis. Perfekt i båten! Kod BERTLID1 ger 50%."
+                        image="/ads/animal-deli.png"
+                        cta="Besök www.animaldeli.com ➔"
+                        href="https://animaldeli.com/"
+                        invertLogo
+                    />
+                )}
              </div>
         </div>
     );
