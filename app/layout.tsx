@@ -53,6 +53,28 @@ export default function RootLayout({
           <main className="flex-1">
             {children}
           </main>
+          <footer className="border-t border-[#1E3A54]/60 py-6 pb-24 md:pb-6 px-4 text-center bg-[#0B1E2D]">
+            <p className="text-[13px] leading-relaxed text-[#A8B8C8]">
+              Copyright &copy; 2026–2027 Arne Olafsson,{" "}
+              <a
+                href="https://www.olafsson.se/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#D4A351] font-semibold hover:underline"
+              >
+                Olafsson Atwork Consulting AB
+              </a>{" "}
+              &bull;{" "}
+              <a
+                href="https://www.olafsson.se/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#D4A351] font-semibold hover:underline"
+              >
+                https://www.olafsson.se/
+              </a>
+            </p>
+          </footer>
         </AuthProvider>
         <Analytics />
       </body>
